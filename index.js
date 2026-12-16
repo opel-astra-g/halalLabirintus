@@ -1,0 +1,90 @@
+const pages = {
+  1: {
+    text: `Miután öt percet haladtál lassan az alagútban, egy kőasztalhoz érsz, amely a bal oldali fal mellett áll. Hat doboz van rajta, egyikükre a te neved festették. Ha kiakarod nyitni a dobozt, lapozz a 270-re. Ha inkább tovább haladsz észak felé, lapozz a 66-ra.`,
+    choices: [
+      { text: "Kinyitod a dobozt", page: 270 },
+      { text: "Továbbhaladsz észak felé", page: 66 }
+    ]
+  },
+
+  56: {
+    text: `Látod, hogy az akadály egy széles, barna, sziklaszerű tárgy. Megérinted, és meglepve tapasztalod, hogy lágy, szivacsszerű. Ha át szeretnél mászni rajta, lapozz a 373-ra. Ha ketté akarod vágni a kardoddal, lapozz a 215-re.`,
+    choices: [
+      { text: "Átmászol rajta", page: 373 },
+      { text: "Kettévágod a kardoddal", page: 215 }
+    ]
+  },
+
+  66: {
+    text: `Néhány perc gyaloglás után egy elágazáshoz érsz az alagútban. Egy, a falra festett fehér nyíl nyugat felé mutat. A földön nedves lábnyomok jelzik, merre haladtak az előtted járók. Nehéz biztosan megmondani, de úgy tűnik, hogy három közülük a nyíl irányába halad, míg egyikük úgy döntött, hogy keletnek megy.`,
+    choices: [
+      { text: "Nyugat felé mész", page: 293 },
+      { text: "Kelet felé mész", page: 56 }
+    ]
+  },
+
+  137: {
+    text: `Ahogy végigmész az alagúton, csodálkozva látod, hogy egy jókora vasharang csüng alá a boltozatról.`,
+    choices: []
+  },
+
+  215: {
+    text: `Kardod könnyedén áthatol a spóragolyó vékony külső burkán. Sűrű barna spórafelhő csap ki a golyóból, és körülvesz. Némelyik spóra a bőrödhöz tapad, és rettenetes viszketést okoz. Nagy daganatok nőnek az arcodon és karodon, és a bőröd mintha égne. 2 ÉLETERŐ pontot veszítesz. Vadul vakarózva átléped a leeresztett golyót, és keletnek veszed az utad.`,
+    choices: []
+  },
+
+  270: {
+    text: `A doboz teteje könnyedén nyílik. Benne két aranypénzt találsz, és egy üzenetet, amely egy kis pergamenen neked szól. Előbb zsebre vágod az aranyakat, aztán elolvasod az üzenetet: „Jól tetted. Legalább volt annyi eszed, hogy megállj és elfogadd az ajándékot. Most azt tanácsolom neked, hogy keress és használj különféle tárgyakat, ha sikerrel akarsz áthaladni Halállabirintusomon.” Az aláírás Szukumvit. Megjegyzed a tanácsot, apró darabokra téped a pergament, és tovább mész észak felé.`,
+    choices: [
+      { text: "Továbbmész észak felé", page: 66 }
+    ]
+  },
+
+  293: {
+    text: `A három pár nedves lábnyomot követve az alagút nyugati elágazásában hamarosan egy újabb elágazáshoz érsz.`,
+    choices: [
+      { text: "Nyugat felé követed a lábnyomokat", page: 137 },
+      { text: "Észak felé mész a harmadik pár lábnyom után", page: 387 }
+    ]
+  },
+
+  373: {
+    text: `Fölmászol a lágy sziklára, attól tartasz, hogy bármelyik pillanatban elnyelhet. Nehéz átvergődni rajta, mert puha anyagában alig tudod a lábadat emelni, de végül átvergődsz rajta. Megkönnyebbülten érsz újra szilárd talajra, és fordulsz kelet felé.`,
+    choices: []
+  },
+
+  387: {
+    text: `Hallod, hogy elölről súlyos lépések közelednek. Egy széles, állatbőrökbe öltözött, kőbaltás, primitív lény lép elő. Ahogy meglát, morog, a földre köp, majd a kőbaltát felemelve közeledik, és mindennek kinéz, csak barátságosnak nem. Előhúzod kardodat, és felkészülsz, hogy megküzdj a Barlangi Emberrel.`,
+    choices: []
+  }
+};
+ 
+console.log(pages[1].choices[1].text)
+
+let gombok = document.querySelectorAll("#valasztasok button")
+let szoveg = document.querySelector("#szoveg p")
+let oldal = 1
+
+beiras(1)
+
+for (let i = 0; i < 2; i++) {
+    gombok[i].addEventListener("click", () => logika(gombok[i]))
+}
+
+function logika(aktualgomb) {
+    console.log(aktualgomb.id)
+    beiras(aktualgomb.id)
+}
+
+function beiras(oldal) {
+    szoveg.textContent = pages[oldal].text
+    for (let i = 0; i < pages[oldal].choices.length; i++) {
+        gombok[i].textContent = pages[Number(oldal)].choices[i].text;
+        gombok[i].id = pages[Number(oldal)].choices[i].page;
+
+    }
+    if (pages[oldal].choices.length == 1 ) {
+        gombok[1].textContent = "-"
+    }
+
+}

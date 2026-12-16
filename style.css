@@ -37,9 +37,8 @@ img {
     gap: 10px;
 }
 
-#valasztasok div {
-    flex: 0 0 50%;
-    background-color: gray;
+#valasztasok button {
+    flex: 0 0 calc(50% - 10px);
 }
 
 #targyak {
