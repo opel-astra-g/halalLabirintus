@@ -1,0 +1,54 @@
+* {
+    box-sizing: border-box;
+}
+main {
+    background-color: gray;
+    max-width: 1000px;
+    height: 500px;
+    margin-inline: auto;
+    background-image: url(assets/akos-barlang.png);
+}
+
+img {
+    width: 100%;
+}
+
+#menu {
+    display: flex;
+    flex-direction: row;
+    max-width: 1000px;
+    margin-inline: auto;
+}
+
+#kep {
+    flex: 0 0 25%;
+}
+
+#kozep {
+    flex: 0 0 37.5%;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+}
+
+#valasztasok {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+#valasztasok div {
+    flex: 0 0 50%;
+    background-color: gray;
+}
+
+#targyak {
+    flex: 0 0 37.5%;
+    grid-template-columns: repeat(3, 1fr);
+    display: grid;
+}
+
+#targyak div {
+    border: 2px solid black;
+
+}
