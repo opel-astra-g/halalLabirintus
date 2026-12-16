@@ -50,6 +50,13 @@ img {
 }
 
 #targyak div {
-    border: 2px solid black;
+    border: 2px solid #62573A;
+}
 
+#targyak .sarga {
+    background-color: rgba(209, 215, 98, 0.5) ;
+}
+
+#targyak .blu {
+    background-color: rgba(131, 172, 118, 0.5) ;
 }
