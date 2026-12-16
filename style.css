@@ -24,10 +24,12 @@ img {
 
 #kep {
     flex: 0 0 25%;
+    border: 4px solid #62573A;
+    background-color: #62573A;
 }
 
 #kozep {
-    border: 2px solid #62573A;
+    border: 4px solid #62573A;
     flex: 0 0 37.5%;
     display: flex;
     justify-content: space-between;
@@ -42,6 +44,9 @@ img {
 
 #valasztasok button {
     flex: 0 0 calc(50% - 10px);
+    border: 4px solid #62573A;
+    background-color: rgba(209, 215, 98, 0.5);
+    margin: 3px;
 }
 
 #targyak {
@@ -51,7 +56,7 @@ img {
 }
 
 #targyak div {
-    border: 2px solid #62573A;
+    border: 4px solid #62573A;
 }
 
 #targyak .sarga {
