@@ -49,6 +49,10 @@ img {
     margin: 3px;
 }
 
+#valasztasok button:hover{
+    background-color: rgba(209, 215, 98);
+}
+
 #targyak {
     flex: 0 0 37.5%;
     grid-template-columns: repeat(3, 1fr);
