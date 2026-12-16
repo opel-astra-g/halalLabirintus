@@ -87,6 +87,15 @@ function beiras(oldal) {
         gombok[i].id = pages[oldal].choices[i].page;
 
     }
+
+    console.log(oldal)
+    if (oldal == 270) {
+      let sarga = document.querySelectorAll(".sarga")
+      let coin = document.querySelectorAll(".blu");
+      coin[0].innerHTML = `<img src="assets/coin.png"></img>`
+      sarga[2].innerHTML = `<img src="assets/atlatszo.png"></img>`
+    }
+
     if (pages[oldal].choices.length == 1 ) {
         gombok[1].textContent = "-"
         gombok[1].id = "";
