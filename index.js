@@ -63,6 +63,7 @@ console.log(pages[1].choices[1].text)
 
 let gombok = document.querySelectorAll("#valasztasok button")
 let szoveg = document.querySelector("#szoveg p")
+const hatter = document.querySelector("main")
 let oldal = 1
 
 beiras(1)
@@ -73,18 +74,27 @@ for (let i = 0; i < 2; i++) {
 
 function logika(aktualgomb) {
     console.log(aktualgomb.id)
-    beiras(aktualgomb.id)
+    if (aktualgomb.id !== "") {
+        beiras(aktualgomb.id)
+    }
 }
 
 function beiras(oldal) {
+    hatter.style.backgroundImage = `url(assets/${oldal}.png)`
     szoveg.textContent = pages[oldal].text
     for (let i = 0; i < pages[oldal].choices.length; i++) {
-        gombok[i].textContent = pages[Number(oldal)].choices[i].text;
-        gombok[i].id = pages[Number(oldal)].choices[i].page;
+        gombok[i].textContent = pages[oldal].choices[i].text + " (" + pages[oldal].choices[i].page + ")";
+        gombok[i].id = pages[oldal].choices[i].page;
 
     }
     if (pages[oldal].choices.length == 1 ) {
         gombok[1].textContent = "-"
+        gombok[1].id = "";
+    } else if (pages[oldal].choices.length == 0) {
+        gombok[0].textContent = "Vége"
+        gombok[0].id = "";
+        gombok[1].textContent = "-"
+        gombok[1].id = "";
     }
 
 }
