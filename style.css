@@ -27,6 +27,7 @@ img {
 }
 
 #kozep {
+    border: 2px solid #62573A;
     flex: 0 0 37.5%;
     display: flex;
     justify-content: space-between;
