@@ -58,52 +58,44 @@ const pages = {
     choices: []
   }
 };
- 
-console.log(pages[1].choices[1].text)
+
+// console.log(pages[1].text)
+// console.log(pages[1].choices[0].text)
+// console.log(pages[1].choices[0].page)
 
 let gombok = document.querySelectorAll("#valasztasok button")
 let szoveg = document.querySelector("#szoveg p")
 const hatter = document.querySelector("main")
-let oldal = 1
 
-beiras(1)
+logika(1)
 
-for (let i = 0; i < 2; i++) {
-    gombok[i].addEventListener("click", () => logika(gombok[i]))
-}
+let slotok = document.querySelectorAll("#targyak div")
+console.log(slotok)
 
-function logika(aktualgomb) {
-    console.log(aktualgomb.id)
-    if (aktualgomb.id !== "") {
-        beiras(aktualgomb.id)
-    }
-}
+gombok[0].addEventListener("click", () => logika(gombok[0].id))
+gombok[1].addEventListener("click", () => logika(gombok[1].id))
 
-function beiras(oldal) {
-    hatter.style.backgroundImage = `url(assets/${oldal}.png)`
+function logika(oldal) {
+  if (oldal !== "") {
     szoveg.textContent = pages[oldal].text
-    for (let i = 0; i < pages[oldal].choices.length; i++) {
-        gombok[i].textContent = pages[oldal].choices[i].text + " (" + pages[oldal].choices[i].page + ")";
-        gombok[i].id = pages[oldal].choices[i].page;
+    hatter.style.backgroundImage = `url(assets/${oldal}.png)`
+    
 
+    if (pages[oldal].choices.length !== 0 ) {
+      gombok[0].textContent = pages[oldal].choices[0].text + " (" + pages[oldal].choices[0].page + ")"
+      gombok[0].id = pages[oldal].choices[0].page
+    } else {
+      gombok[0].textContent = "Vége"
+      gombok[0].id = ""
     }
 
-    console.log(oldal)
-    if (oldal == 270) {
-      let sarga = document.querySelectorAll(".sarga")
-      let coin = document.querySelectorAll(".blu");
-      coin[0].innerHTML = `<img src="assets/coin.png"></img>`
-      sarga[2].innerHTML = `<img src="assets/atlatszo.png"></img>`
+    if (pages[oldal].choices.length == 2 ) {
+      gombok[1].textContent = pages[oldal].choices[1].text + ` (${pages[oldal].choices[1].page})`
+      gombok[1].id = pages[oldal].choices[1].page
+    } else {
+      gombok[1].textContent = "-"
+      gombok[1].id = ""
     }
 
-    if (pages[oldal].choices.length == 1 ) {
-        gombok[1].textContent = "-"
-        gombok[1].id = "";
-    } else if (pages[oldal].choices.length == 0) {
-        gombok[0].textContent = "Vége"
-        gombok[0].id = "";
-        gombok[1].textContent = "-"
-        gombok[1].id = "";
-    }
-
+  }
 }
