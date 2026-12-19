@@ -63,20 +63,62 @@ const pages = {
 // console.log(pages[1].choices[0].text)
 // console.log(pages[1].choices[0].page)
 
+
+const targyakDOM = document.querySelectorAll("#targyak div")
+
+let targyak = [0, 0, 0, 0, 0, 0]
+let szabadTarhely = 0
+
+//targyak[0] = 1
+//targyak[1] = 2
+
+
 let gombok = document.querySelectorAll("#valasztasok button")
 let szoveg = document.querySelector("#szoveg p")
 const hatter = document.querySelector("main")
 
-logika(1)
+let JelenOldal = 1
+logika(JelenOldal)
 
 let slotok = document.querySelectorAll("#targyak div")
-console.log(slotok)
 
 gombok[0].addEventListener("click", () => logika(gombok[0].id))
 gombok[1].addEventListener("click", () => logika(gombok[1].id))
 
 function logika(oldal) {
   if (oldal !== "") {
+    JelenOldal = Number(oldal)
+
+    if (JelenOldal == 1) {
+      targyak = [0, 0, 0, 0, 0, 0]
+      targyak[0] = 1
+    } else if (JelenOldal == 270) {
+      targyak[1] = 2
+      targyak[2] = 2
+    } else if (JelenOldal == 215) {
+      targyak[0] = 0
+    }
+
+    for(let i = 0; i < targyak.length-1; i++) {
+      if (targyak[i] == 0 && targyak[i+1] !== 0) {
+          targyak[i] = targyak[i+1]
+          targyak[i+1] = 0
+          i = 0
+      }
+    }
+    console.log(targyak);
+    
+
+    for (let i = 0; i < targyak.length; i++) {
+      if  (targyak[i] == 1) {
+          targyakDOM[i].innerHTML = `<img src="assets/szilveszter-kard.png"></img>`
+      } else if (targyak[i] == 2) {
+          targyakDOM[i].innerHTML = `<img src="assets/coin.png"></img>`
+      } else {
+          targyakDOM[i].innerHTML = `<img src="assets/atlatszo.png"></img>`
+      }
+    }
+
     szoveg.textContent = pages[oldal].text
     hatter.style.backgroundImage = `url(assets/${oldal}.png)`
     
@@ -86,7 +128,7 @@ function logika(oldal) {
       gombok[0].id = pages[oldal].choices[0].page
     } else {
       gombok[0].textContent = "Vége"
-      gombok[0].id = ""
+      gombok[0].id = "1"
     }
 
     if (pages[oldal].choices.length == 2 ) {
@@ -96,6 +138,8 @@ function logika(oldal) {
       gombok[1].textContent = "-"
       gombok[1].id = ""
     }
-
   }
+  
 }
+
+console.log(pages[270]);
